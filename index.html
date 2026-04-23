@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de Personal — PETROSAR SA</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ps-bg:#f0f2f6;
+  --ps-header-bg:#1e2d3e;
+  --ps-header-bg2:#192638;
+  --ps-card:#ffffff;
+  --ps-border:#e2e8f0;
+  --ps-text:#1a202c;
+  --ps-muted:#718096;
+  --ps-label:#4a5568;
+  --ps-accent:#e8a020;
+  --ps-accent2:#f05a28;
+  --ps-green:#38a169;
+  --ps-red:#e53e3e;
+  --ps-blue:#3182ce;
+  --ps-purple:#805ad5;
+  --ps-shadow-sm:0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.04);
+  --ps-shadow-md:0 4px 12px rgba(0,0,0,0.08),0 2px 4px rgba(0,0,0,0.04);
+  --ps-shadow-lg:0 10px 30px rgba(0,0,0,0.12);
+  --ps-radius-sm:6px;
+  --ps-radius-md:10px;
+  --ps-radius-lg:14px;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--ps-bg);color:var(--ps-text);font-size:14px;line-height:1.5;min-height:100vh}
+
+/* ── HEADER ── */
+.ps-header{background:linear-gradient(160deg,#253445 0%,#192638 100%);padding:20px 28px 18px;position:relative;overflow:hidden}
+.ps-header::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;background:rgba(255,255,255,0.03);border-radius:50%}
+.ps-header::after{content:'';position:absolute;bottom:-30px;left:30%;width:160px;height:160px;background:rgba(232,160,32,0.05);border-radius:50%}
+.ps-header-inner{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.ps-logo-wrap{display:flex;align-items:center;gap:12px}
+.ps-logo-wrap img{width:38px;height:38px;border-radius:9px;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+.ps-header-name{font-weight:700;font-size:17px;color:#fff;letter-spacing:-0.2px}
+.ps-header-sub{font-size:12px;color:rgba(255,255,255,0.5);margin-top:1px}
+.ps-cerrar-btn{display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.8);font-size:12px;font-family:'Segoe UI',sans-serif;cursor:pointer;transition:all .15s}
+.ps-cerrar-btn:hover{background:rgba(255,255,255,0.15)}
+
+/* ── TABS ── */
+.ps-tabs{display:flex;background:#fff;border-bottom:1px solid var(--ps-border);padding:0 28px;box-shadow:var(--ps-shadow-sm)}
+.ps-tab{padding:13px 22px;font-size:13.5px;font-weight:500;color:var(--ps-muted);cursor:pointer;border:none;border-bottom:3px solid transparent;background:none;font-family:'Segoe UI',sans-serif;display:flex;align-items:center;gap:7px;transition:color .15s,border-color .15s;white-space:nowrap}
+.ps-tab:hover{color:var(--ps-text)}
+.ps-tab.active{color:#1e2d3e;border-bottom-color:#1e2d3e;font-weight:600}
+.ps-tab svg{width:16px;height:16px;opacity:.7}
+.ps-tab.active svg{opacity:1}
+
+/* ── MAIN ── */
+.ps-main{padding:22px 28px}
+.tab-content{display:none}.tab-content.active{display:block}
+
+/* ── TOOLBAR ── */
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px;flex-wrap:wrap}
+.toolbar-left{display:flex;align-items:center;gap:10px;flex:1}
+.search-wrap{position:relative;flex:1;max-width:340px}
+.search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--ps-muted);pointer-events:none}
+.ps-input{width:100%;background:#fff;border:1.5px solid var(--ps-border);border-radius:var(--ps-radius-md);padding:9px 14px;color:var(--ps-text);font-family:'Segoe UI',sans-serif;font-size:13.5px;outline:none;transition:border-color .2s,box-shadow .2s;box-shadow:var(--ps-shadow-sm)}
+.ps-input:focus{border-color:#1e2d3e;box-shadow:0 0 0 3px rgba(30,45,62,0.08)}
+.search-input{padding-left:36px}
+.toolbar-btns{display:flex;gap:8px}
+.ps-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:var(--ps-radius-md);border:1.5px solid var(--ps-border);background:#fff;color:var(--ps-text);font-size:13px;font-weight:500;font-family:'Segoe UI',sans-serif;cursor:pointer;transition:all .15s;box-shadow:var(--ps-shadow-sm)}
+.ps-btn:hover{background:#f7fafc;box-shadow:var(--ps-shadow-md)}
+.ps-btn svg{width:15px;height:15px}
+.ps-btn-primary{background:linear-gradient(160deg,#253445,#192638);border:none;color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(26,39,68,0.25)}
+.ps-btn-primary:hover{opacity:.92;background:linear-gradient(160deg,#253445,#192638)}
+.ps-btn-accent{background:linear-gradient(135deg,var(--ps-accent),var(--ps-accent2));border:none;color:#fff;font-weight:600}
+.ps-btn-accent:hover{opacity:.9;background:linear-gradient(135deg,var(--ps-accent),var(--ps-accent2))}
+
+/* ── KPI STAT ── */
+.stat-card{background:#fff;border:1px solid var(--ps-border);border-radius:var(--ps-radius-lg);padding:18px 20px;box-shadow:var(--ps-shadow-sm);display:flex;align-items:center;gap:14px}
+.stat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stat-icon svg{width:22px;height:22px}
+.stat-icon.blue{background:#ebf4ff;color:#3182ce}
+.stat-icon.green{background:#e6f9f0;color:#38a169}
+.stat-icon.purple{background:#f3ebff;color:#805ad5}
+.stat-icon.amber{background:#fff8e6;color:#c97a00}
+.stat-val{font-size:24px;font-weight:700;color:var(--ps-text);line-height:1.1}
+.stat-lbl{font-size:12px;color:var(--ps-muted);margin-top:2px}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px}
+
+/* ── LISTA EMPLEADOS ── */
+.emp-list{display:flex;flex-direction:column;gap:0}
+.emp-section-title{font-size:11px;font-weight:600;color:var(--ps-muted);text-transform:uppercase;letter-spacing:1px;padding:10px 0 6px;margin-top:4px}
+.emp-card{background:#fff;border:1px solid var(--ps-border);border-radius:var(--ps-radius-lg);padding:14px 18px;display:flex;align-items:center;gap:14px;margin-bottom:6px;box-shadow:var(--ps-shadow-sm);transition:box-shadow .15s,transform .1s;cursor:pointer}
+.emp-card:hover{box-shadow:var(--ps-shadow-md);transform:translateY(-1px)}
+.emp-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff;flex-shrink:0}
+.emp-info{flex:1;min-width:0}
+.emp-name{font-weight:600;font-size:14px;color:var(--ps-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.emp-meta{font-size:12px;color:var(--ps-muted);margin-top:2px;display:flex;align-items:center;gap:6px}
+.emp-meta svg{width:12px;height:12px;flex-shrink:0}
+.emp-tags{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.2px}
+.badge-ok{background:#c6f6d5;color:#276749}
+.badge-warn{background:#fef3c7;color:#92400e}
+.badge-danger{background:#fed7d7;color:#9b2c2c}
+.badge-info{background:#bee3f8;color:#2c5282}
+.badge-purple{background:#e9d8fd;color:#553c9a}
+.badge-gray{background:#edf2f7;color:#4a5568}
+.emp-actions{display:flex;gap:6px;opacity:0;transition:opacity .15s}
+.emp-card:hover .emp-actions{opacity:1}
+.icon-btn{width:30px;height:30px;border-radius:7px;border:1px solid var(--ps-border);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s}
+.icon-btn:hover{background:#f0f2f6}
+.icon-btn svg{width:14px;height:14px;color:var(--ps-muted)}
+.icon-btn.danger:hover{background:#fed7d7;border-color:#fc8181}
+.icon-btn.danger:hover svg{color:#e53e3e}
+
+/* ── GESTIÓN DE VIAJES ── */
+.viaje-card{background:#fff;border:1px solid var(--ps-border);border-radius:var(--ps-radius-lg);padding:16px 20px;margin-bottom:8px;box-shadow:var(--ps-shadow-sm)}
+.viaje-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.viaje-name{font-weight:600;font-size:14px;color:var(--ps-text)}
+.viaje-dni{font-size:12px;color:var(--ps-muted);margin-top:2px}
+.viaje-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:12.5px;color:var(--ps-text);margin-bottom:12px}
+.viaje-meta-item{display:flex;align-items:center;gap:6px;color:var(--ps-label)}
+.viaje-meta-item svg{width:13px;height:13px;color:var(--ps-muted);flex-shrink:0}
+.viaje-meta-item strong{color:var(--ps-text);font-weight:500}
+.ciclo-wrap{background:#f7fafc;border-radius:8px;padding:10px 12px}
+.ciclo-lbl{font-size:11px;color:var(--ps-muted);margin-bottom:7px}
+.ciclo-dias{display:flex;gap:5px;flex-wrap:wrap}
+.dia-dot{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.dia-t{background:#38a169;color:#fff}
+.dia-f{background:#e2e8f0;color:#718096}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:#fff;border-radius:var(--ps-radius-xl);box-shadow:var(--ps-shadow-lg);width:100%;max-width:560px;max-height:90vh;display:flex;flex-direction:column;transform:translateY(12px);transition:transform .2s}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-header{padding:20px 24px 16px;border-bottom:1px solid var(--ps-border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.modal-title{font-size:17px;font-weight:700;color:var(--ps-text)}
+.modal-close{width:30px;height:30px;border-radius:7px;border:1px solid var(--ps-border);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ps-muted);transition:all .15s;font-size:16px}
+.modal-close:hover{background:#f0f2f6}
+.modal-body{padding:20px 24px;overflow-y:auto;flex:1}
+.modal-footer{padding:14px 24px 18px;border-top:1px solid var(--ps-border);display:flex;gap:10px;flex-shrink:0}
+.modal-footer .ps-btn{flex:1;justify-content:center;padding:11px}
+.section-label{font-size:11px;font-weight:600;color:var(--ps-muted);text-transform:uppercase;letter-spacing:1px;margin:18px 0 12px;display:flex;align-items:center;gap:7px}
+.section-label:first-child{margin-top:0}
+.section-label svg{width:14px;height:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-row.one{grid-template-columns:1fr}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group label{font-size:12px;font-weight:600;color:var(--ps-label)}
+.ps-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23718096'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;cursor:pointer}
+.map-btn{width:100%;padding:10px;border-radius:var(--ps-radius-md);border:1.5px dashed var(--ps-border);background:#f7fafc;color:var(--ps-muted);font-family:'Segoe UI',sans-serif;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .15s;margin-bottom:12px}
+.map-btn:hover{border-color:#1e2d3e;color:#1e2d3e;background:#eef2f7}
+.map-btn.confirmed{border-color:var(--ps-green);color:var(--ps-green);background:#e6f9f0;border-style:solid}
+.map-btn svg{width:15px;height:15px}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--ps-bg)}
+::-webkit-scrollbar-thumb{background:#cbd5e0;border-radius:3px}
+
+/* ── AVATAR COLORS ── */
+.av-1{background:#3182ce}.av-2{background:#805ad5}.av-3{background:#38a169}
+.av-4{background:#e53e3e}.av-5{background:#dd6b20}.av-6{background:#d53f8c}
+.av-7{background:#2b6cb0}.av-8{background:#276749}
+
+/* ── EMPTY STATE ── */
+.empty-state{text-align:center;padding:48px 20px;color:var(--ps-muted)}
+.empty-state svg{width:40px;height:40px;margin:0 auto 12px;opacity:.35;display:block}
+.empty-state p{font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="ps-header">
+  <div class="ps-header-inner">
+    <div class="ps-logo-wrap">
+      <img src="data:image/png;base64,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" alt="PETROSAR SA">
+      <div>
+        <div class="ps-header-name">PETROSAR SA</div>
+        <div class="ps-header-sub">Gestión de Personal</div>
+      </div>
+    </div>
+    <button class="ps-cerrar-btn">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><path d="M2 8h9M8 5l3 3-3 3"/><path d="M10 3H3a1 1 0 00-1 1v8a1 1 0 001 1h7"/></svg>
+      Cerrar sesión
+    </button>
+  </div>
+</header>
+
+<!-- TABS -->
+<div class="ps-tabs">
+  <button class="ps-tab active" onclick="switchTab('personal',this)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5" r="2.5"/><path d="M2.5 13.5c0-3.04 2.46-5.5 5.5-5.5s5.5 2.46 5.5 5.5"/></svg>
+    Personal
+  </button>
+  <button class="ps-tab" onclick="switchTab('viajes',this)">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M5 3V1.5M11 3V1.5M2 7h12"/></svg>
+    Gestión de Viajes
+  </button>
+</div>
+
+<!-- ═══════════════════════════════
+     TAB: PERSONAL
+═══════════════════════════════ -->
+<div class="tab-content active" id="tab-personal">
+<main class="ps-main">
+
+  <!-- Toolbar -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <div>
+      <div style="font-size:18px;font-weight:700;color:var(--ps-text)">Personal</div>
+      <div style="font-size:13px;color:var(--ps-muted)">Administra los datos de tus empleados</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="ps-btn" onclick="alert('Importar Excel — próximamente')">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h7l3 3v8a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M10 3v3h3M6 9l2 2 2-2M8 11V7"/></svg>
+        Importar Excel
+      </button>
+      <button class="ps-btn ps-btn-primary" onclick="openModal('modal-nuevo-emp')">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10"/></svg>
+        Nuevo empleado
+      </button>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpi-row">
+    <div class="stat-card">
+      <div class="stat-icon blue"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="7" r="3"/><path d="M3 18c0-4 3.13-7 7-7s7 3 7 7"/></svg></div>
+      <div><div class="stat-val">19</div><div class="stat-lbl">Total empleados</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10l4 4 8-8"/></svg></div>
+      <div><div class="stat-val">17</div><div class="stat-lbl">Activos</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon amber"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg></div>
+      <div><div class="stat-val">1</div><div class="stat-lbl">En licencia</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon purple"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h12v2H4zM4 9h8M4 14h10"/></svg></div>
+      <div><div class="stat-val">1</div><div class="stat-lbl">De baja</div></div>
+    </div>
+  </div>
+
+  <!-- Búsqueda -->
+  <div class="search-wrap" style="max-width:100%;margin-bottom:16px">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="4"/><path d="M10 10l3 3"/></svg>
+    <input class="ps-input search-input" placeholder="Buscar por nombre, DNI o barrio..." oninput="filtrarEmpleados(this.value)" id="search-emp">
+  </div>
+
+  <!-- Lista -->
+  <div class="emp-section-title">EMPLEADOS ACTIVOS</div>
+  <div id="lista-empleados" class="emp-list"></div>
+
+</main>
+</div>
+
+<!-- ═══════════════════════════════
+     TAB: GESTIÓN DE VIAJES
+═══════════════════════════════ -->
+<div class="tab-content" id="tab-viajes">
+<main class="ps-main">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <div>
+      <div style="font-size:18px;font-weight:700;color:var(--ps-text)">Gestión de Viajes</div>
+      <div style="font-size:13px;color:var(--ps-muted)">Diagramas y horarios de cada empleado</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="ps-btn ps-btn-accent" onclick="openModal('modal-asignar-diagrama')">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M8 3v10M3 8h10"/></svg>
+        Asignar diagrama
+      </button>
+      <button class="ps-btn" onclick="alert('Importar Excel — próximamente')">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h7l3 3v8H3V3z"/><path d="M10 3v3h3M6 9l2 2 2-2M8 11V7"/></svg>
+        Importar Excel
+      </button>
+    </div>
+  </div>
+
+  <!-- KPI Viajes -->
+  <div class="kpi-row" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat-card">
+      <div class="stat-icon amber"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="13" rx="1.5"/><path d="M3 9h14M7 4V2M13 4V2"/></svg></div>
+      <div><div class="stat-val">19</div><div class="stat-lbl">Diagramas asignados</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon blue"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2 2"/></svg></div>
+      <div><div class="stat-val">1</div><div class="stat-lbl">Turno día</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon purple"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 13a7 7 0 11-8.93-6.72A5 5 0 1017 13z"/></svg></div>
+      <div><div class="stat-val">18</div><div class="stat-lbl">Turno noche</div></div>
+    </div>
+  </div>
+
+  <!-- Búsqueda viajes -->
+  <div class="search-wrap" style="max-width:100%;margin-bottom:16px">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="4"/><path d="M10 10l3 3"/></svg>
+    <input class="ps-input search-input" placeholder="Buscar empleado..." oninput="filtrarViajes(this.value)" id="search-viajes">
+  </div>
+
+  <div id="lista-viajes"></div>
+</main>
+</div>
+
+<!-- ═══════════════════════════════
+     MODAL: NUEVO EMPLEADO
+═══════════════════════════════ -->
+<div class="modal-overlay" id="modal-nuevo-emp" onclick="closeOnBackdrop(event,'modal-nuevo-emp')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Nuevo empleado</div>
+      <button class="modal-close" onclick="closeModal('modal-nuevo-emp')">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="section-label">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5" r="2.5"/><path d="M2.5 13.5c0-3.04 2.46-5.5 5.5-5.5s5.5 2.46 5.5 5.5"/></svg>
+        DATOS PERSONALES
+      </div>
+      <div class="form-row one"><div class="form-group"><label>Nombre completo *</label><input class="ps-input" placeholder="Ej: García Juan Carlos"></div></div>
+      <div class="form-row">
+        <div class="form-group"><label>DNI *</label><input class="ps-input" placeholder="30123456"></div>
+        <div class="form-group"><label>Teléfono</label><input class="ps-input" placeholder="2974xxxxxx"></div>
+      </div>
+      <div class="form-row one"><div class="form-group"><label>Email</label><input class="ps-input" type="email" placeholder="correo@ejemplo.com"></div></div>
+
+      <div class="section-label" style="margin-top:20px">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
+        CONTACTO DE EMERGENCIA
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Nombre</label><input class="ps-input" placeholder="Nombre del contacto"></div>
+        <div class="form-group"><label>Teléfono</label><input class="ps-input" placeholder="2974xxxxxx"></div>
+      </div>
+
+      <div class="section-label" style="margin-top:20px">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5C5.51 1.5 3.5 3.51 3.5 6c0 3.5 4.5 8.5 4.5 8.5s4.5-5 4.5-8.5c0-2.49-2.01-4.5-4.5-4.5z"/><circle cx="8" cy="6" r="1.5"/></svg>
+        DOMICILIO
+      </div>
+      <div class="form-row one"><div class="form-group"><label>Dirección completa *</label><input class="ps-input" placeholder="Ej: Av. Hipólito Yrigoyen 1234"></div></div>
+      <div class="form-row one"><div class="form-group"><label>Barrio</label><input class="ps-input" id="barrio-input" placeholder="Escribí para buscar barrio..." list="barrios-list">
+        <datalist id="barrios-list">
+          <option value="Centro">
+          <option value="Quirno Costa">
+          <option value="Km 3">
+          <option value="Km 5">
+          <option value="Don Bosco">
+          <option value="Roca">
+          <option value="Stella Maris">
+          <option value="General Mosconi">
+          <option value="Máximo Abásolo">
+          <option value="Rada Tilly">
+        </datalist>
+      </div></div>
+      <div class="form-row">
+        <div class="form-group"><label>Ciudad</label><input class="ps-input" value="Comodoro Rivadavia"></div>
+        <div class="form-group"><label>Código postal</label><input class="ps-input" placeholder="9000"></div>
+      </div>
+      <button class="map-btn" id="map-confirm-btn" onclick="toggleMapConfirm()">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5C5.51 1.5 3.5 3.51 3.5 6c0 3.5 4.5 8.5 4.5 8.5s4.5-5 4.5-8.5c0-2.49-2.01-4.5-4.5-4.5z"/><circle cx="8" cy="6" r="1.5"/></svg>
+        <span id="map-confirm-txt">Confirmar ubicación en mapa</span>
+      </button>
+
+      <div class="section-label" style="margin-top:4px">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="13" height="10" rx="1.5"/><path d="M5 3V2M11 3V2M1.5 7h13"/></svg>
+        BASE DE DESTINO
+      </div>
+      <div class="form-row one"><div class="form-group"><label>Seleccionar base *</label>
+        <select class="ps-input ps-select">
+          <option value="">— Seleccionar base —</option>
+          <option value="CD">Cerro Dragón</option>
+          <option value="VH">Valle Hermoso</option>
+          <option value="RE">Resero</option>
+          <option value="PQ">Petroquímica</option>
+        </select>
+      </div></div>
+
+      <div class="section-label" style="margin-top:20px">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h7l3 3v8H3V3z"/><path d="M10 3v3h3"/></svg>
+        CONTRATO
+      </div>
+      <div class="form-row one"><div class="form-group"><label>Tipo de contrato *</label>
+        <select class="ps-input ps-select">
+          <option value="">— Seleccionar contrato —</option>
+          <option value="mensual">Mensual</option>
+          <option value="temporal">Temporal</option>
+          <option value="rotativo">Rotativo</option>
+        </select>
+      </div></div>
+
+      <div class="section-label" style="margin-top:20px">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l3 1.5"/></svg>
+        HORARIOS
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Entrada</label><input class="ps-input" type="time" value="08:00"></div>
+        <div class="form-group"><label>Salida</label><input class="ps-input" type="time" value="20:00"></div>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="ps-btn" onclick="closeModal('modal-nuevo-emp')">Cancelar</button>
+      <button class="ps-btn ps-btn-accent" onclick="guardarEmpleado()">Guardar empleado</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     MODAL: ASIGNAR DIAGRAMA
+═══════════════════════════════ -->
+<div class="modal-overlay" id="modal-asignar-diagrama" onclick="closeOnBackdrop(event,'modal-asignar-diagrama')">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-header">
+      <div class="modal-title">Asignar Diagrama</div>
+      <button class="modal-close" onclick="closeModal('modal-asignar-diagrama')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row one"><div class="form-group">
+        <label>Empleado *</label>
+        <select class="ps-input ps-select" id="sel-empleado">
+          <option value="">— Seleccionar empleado —</option>
+        </select>
+      </div></div>
+      <div class="form-row one"><div class="form-group">
+        <label>Diagrama *</label>
+        <select class="ps-input ps-select">
+          <option value="">— Seleccionar diagrama —</option>
+          <option value="4x4">4×4</option>
+          <option value="7x7">7×7</option>
+          <option value="14x14">14×14</option>
+          <option value="5x2">5×2</option>
+          <option value="6x1">6×1</option>
+        </select>
+      </div></div>
+      <div class="form-row one"><div class="form-group">
+        <label>Turno *</label>
+        <select class="ps-input ps-select" onchange="actualizarHorariosTurno(this.value)">
+          <option value="">— Seleccionar turno —</option>
+          <option value="mañana">Turno Mañana</option>
+          <option value="noche">Turno Noche</option>
+        </select>
+      </div></div>
+      <div class="section-label" style="margin-top:16px">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l3 1.5"/></svg>
+        HORARIOS
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Entrada</label><input class="ps-input" type="time" id="inp-entrada" value="08:00"></div>
+        <div class="form-group"><label>Salida</label><input class="ps-input" type="time" id="inp-salida" value="20:00"></div>
+      </div>
+      <div class="form-row one"><div class="form-group">
+        <label>Fecha de inicio del diagrama</label>
+        <input class="ps-input" type="date" id="inp-fecha-inicio">
+      </div></div>
+      <div class="form-row one"><div class="form-group">
+        <label>Notas</label>
+        <textarea class="ps-input" rows="3" placeholder="Observaciones opcionales..." style="resize:vertical"></textarea>
+      </div></div>
+    </div>
+    <div class="modal-footer">
+      <button class="ps-btn" onclick="closeModal('modal-asignar-diagrama')">Cancelar</button>
+      <button class="ps-btn ps-btn-accent" onclick="guardarDiagrama()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATOS MOCK ──
+const EMPLEADOS = [
+  {id:1,nombre:'Maliqueo Julian',dni:'11223344',tel:'2974501234',barrio:'Polonia',destino:'Cerro Dragón',estado:'activo',av:1},
+  {id:2,nombre:'Aguilar Diego',dni:'22334455',tel:'2974502345',barrio:'Km 3',destino:'Valle Hermoso',estado:'activo',av:2},
+  {id:3,nombre:'Maldonado Carlos',dni:'33445566',tel:'2974503456',barrio:'Km 5',destino:'Cerro Dragón',estado:'activo',av:3},
+  {id:4,nombre:'Casales Roberto',dni:'44556677',tel:'2974504567',barrio:'Roca',destino:'Valle Hermoso',estado:'activo',av:4},
+  {id:5,nombre:'Ogas Gustavo',dni:'55667788',tel:'2974505678',barrio:'Ángel Frías',destino:'Resero',estado:'activo',av:5},
+  {id:6,nombre:'Rivas Pablo',dni:'11222333',tel:'2974506789',barrio:'Quirno Costa',destino:'Cerro Dragón',estado:'activo',av:6},
+  {id:7,nombre:'Velazques María',dni:'66778899',tel:'2974507890',barrio:'Don Bosco',destino:'Resero',estado:'activo',av:7},
+  {id:8,nombre:'Quiñelaf Ana',dni:'77889900',tel:'2974508901',barrio:'Stella Maris',destino:'Petroquímica',estado:'activo',av:8},
+  {id:9,nombre:'Gajardo Mauricio',dni:'11222334',tel:'2974509012',barrio:'Centro',destino:'Cerro Dragón',estado:'activo',av:1},
+  {id:10,nombre:'López Fernando',dni:'88990011',tel:'2974510123',barrio:'General Mosconi',destino:'Valle Hermoso',estado:'licencia',av:2},
+  {id:11,nombre:'Torres Silvina',dni:'99001122',tel:'2974511234',barrio:'Rada Tilly',destino:'Petroquímica',estado:'baja',av:3},
+];
+
+const DIAGRAMAS = [
+  {id:1,emp_id:9,nombre:'Gajardo Mauricio',dni:'11222334',diagrama:'4×4',turno:'Turno Noche',entrada:'08:00',salida:'20:00',inicio:'2026-04-20',dias:[1,1,1,1,0,0,0,0]},
+  {id:2,emp_id:1,nombre:'Maliqueo Julian',dni:'11223344',diagrama:'7×7',turno:'Turno Noche',entrada:'20:00',salida:'08:00',inicio:'2026-04-21',dias:[1,1,1,1,1,1,1,0,0,0,0,0,0,0]},
+  {id:3,emp_id:2,nombre:'Aguilar Diego',dni:'22334455',diagrama:'4×4',turno:'Turno Mañana',entrada:'08:00',salida:'20:00',inicio:'2026-04-18',dias:[1,1,1,1,0,0,0,0]},
+  {id:4,emp_id:3,nombre:'Maldonado Carlos',dni:'33445566',diagrama:'7×7',turno:'Turno Noche',entrada:'20:00',salida:'08:00',inicio:'2026-04-15',dias:[1,1,1,1,1,1,1,0,0,0,0,0,0,0]},
+  {id:5,emp_id:6,nombre:'Rivas Pablo',dni:'11222333',diagrama:'4×4',turno:'Turno Noche',entrada:'20:00',salida:'08:00',inicio:'2026-04-19',dias:[1,1,1,1,0,0,0,0]},
+];
+
+const BADGE_ESTADO = {
+  activo:   '<span class="badge badge-ok">Activo</span>',
+  licencia: '<span class="badge badge-warn">Licencia</span>',
+  baja:     '<span class="badge badge-danger">Baja</span>',
+  art:      '<span class="badge badge-warn">ART</span>',
+};
+
+// ── RENDER EMPLEADOS ──
+function renderEmpleados(lista){
+  const el = document.getElementById('lista-empleados');
+  if(!lista.length){
+    el.innerHTML=`<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.58-7 8-7s8 3 8 7"/></svg><p>No se encontraron empleados</p></div>`;
+    return;
+  }
+  el.innerHTML = lista.map(e=>`
+    <div class="emp-card" onclick="editarEmpleado(${e.id})">
+      <div class="emp-avatar av-${e.av}">${e.nombre.charAt(0)}</div>
+      <div class="emp-info">
+        <div class="emp-name">${e.nombre}</div>
+        <div class="emp-meta">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5C5.51 1.5 3.5 3.51 3.5 6c0 3.5 4.5 8.5 4.5 8.5s4.5-5 4.5-8.5c0-2.49-2.01-4.5-4.5-4.5z"/><circle cx="8" cy="6" r="1.5"/></svg>
+          ${e.barrio}
+          <span style="color:var(--ps-border)">·</span>
+          DNI: ${e.dni}
+        </div>
+      </div>
+      <div class="emp-tags">
+        <span class="badge badge-info">${e.destino}</span>
+        ${BADGE_ESTADO[e.estado]||''}
+      </div>
+      <div class="emp-actions">
+        <button class="icon-btn" onclick="event.stopPropagation();editarEmpleado(${e.id})" title="Editar">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 2l3 3-8 8H3v-3L11 2z"/></svg>
+        </button>
+        <button class="icon-btn danger" onclick="event.stopPropagation();eliminarEmpleado(${e.id})" title="Eliminar">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M5 4V2h6v2M6 7v5M10 7v5M3 4l1 10h8l1-10"/></svg>
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filtrarEmpleados(q){
+  const f = EMPLEADOS.filter(e=>
+    e.nombre.toLowerCase().includes(q.toLowerCase()) ||
+    e.dni.includes(q) ||
+    e.barrio.toLowerCase().includes(q.toLowerCase())
+  );
+  renderEmpleados(f);
+}
+
+// ── RENDER VIAJES ──
+function renderViajes(lista){
+  const el = document.getElementById('lista-viajes');
+  if(!lista.length){
+    el.innerHTML=`<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><p>No se encontraron registros</p></div>`;
+    return;
+  }
+  el.innerHTML = lista.map(v=>{
+    const dias = v.dias.map(d=>`<div class="dia-dot ${d?'dia-t':'dia-f'}">${d?'T':'F'}</div>`).join('');
+    const turnoClass = v.turno.includes('Noche') ? 'badge-purple' : 'badge-info';
+    return `<div class="viaje-card">
+      <div class="viaje-header">
+        <div>
+          <div class="viaje-name">${v.nombre}</div>
+          <div class="viaje-dni">DNI: ${v.dni}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="badge ${turnoClass}">${v.turno}</span>
+          <button class="icon-btn" onclick="editarDiagrama(${v.id})" title="Editar">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 2l3 3-8 8H3v-3L11 2z"/></svg>
+          </button>
+          <button class="icon-btn danger" onclick="eliminarDiagrama(${v.id})" title="Eliminar">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M5 4V2h6v2M6 7v5M10 7v5M3 4l1 10h8l1-10"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="viaje-meta">
+        <div class="viaje-meta-item">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="1"/><path d="M2 7h12"/></svg>
+          Diagrama: <strong>${v.diagrama}</strong>
+        </div>
+        <div class="viaje-meta-item">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l2.5 1.5"/></svg>
+          Horario: <strong>${v.entrada} a ${v.salida}</strong>
+        </div>
+        <div class="viaje-meta-item">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
+          Inicio: <strong>${v.inicio}</strong>
+        </div>
+      </div>
+      <div class="ciclo-wrap">
+        <div class="ciclo-lbl">Ciclo de ${v.dias.length} días</div>
+        <div class="ciclo-dias">${dias}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filtrarViajes(q){
+  const f = DIAGRAMAS.filter(v=>
+    v.nombre.toLowerCase().includes(q.toLowerCase()) ||
+    v.dni.includes(q)
+  );
+  renderViajes(f);
+}
+
+// ── TABS ──
+function switchTab(id, btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.ps-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── MODALES ──
+function openModal(id){
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeOnBackdrop(e,id){
+  if(e.target===e.currentTarget) closeModal(id);
+}
+
+// ── ACCIONES MOCK ──
+function editarEmpleado(id){
+  const e = EMPLEADOS.find(x=>x.id===id);
+  alert(`Editar: ${e.nombre}\n(Próximamente — integración con Supabase)`);
+}
+function eliminarEmpleado(id){
+  const e = EMPLEADOS.find(x=>x.id===id);
+  if(confirm(`¿Eliminar a ${e.nombre}?`)){
+    const i = EMPLEADOS.findIndex(x=>x.id===id);
+    EMPLEADOS.splice(i,1);
+    renderEmpleados(EMPLEADOS);
+  }
+}
+function guardarEmpleado(){
+  alert('Empleado guardado (mock)\n(Próximamente — insertar en Supabase tabla empleados)');
+  closeModal('modal-nuevo-emp');
+}
+
+function editarDiagrama(id){
+  alert('Editar diagrama — próximamente');
+}
+function eliminarDiagrama(id){
+  if(confirm('¿Eliminar este diagrama?')){
+    const i=DIAGRAMAS.findIndex(x=>x.id===id);
+    DIAGRAMAS.splice(i,1);
+    renderViajes(DIAGRAMAS);
+  }
+}
+function guardarDiagrama(){
+  alert('Diagrama guardado (mock)\n(Próximamente — insertar en Supabase tabla asignaciones_diagrama)');
+  closeModal('modal-asignar-diagrama');
+}
+
+function actualizarHorariosTurno(turno){
+  if(turno==='mañana'){
+    document.getElementById('inp-entrada').value='08:00';
+    document.getElementById('inp-salida').value='20:00';
+  } else if(turno==='noche'){
+    document.getElementById('inp-entrada').value='20:00';
+    document.getElementById('inp-salida').value='08:00';
+  }
+}
+
+let mapConfirmed = false;
+function toggleMapConfirm(){
+  mapConfirmed = !mapConfirmed;
+  const btn = document.getElementById('map-confirm-btn');
+  const txt = document.getElementById('map-confirm-txt');
+  if(mapConfirmed){
+    btn.classList.add('confirmed');
+    txt.textContent = '✓ Ubicación confirmada — -46.4653, -67.5149';
+  } else {
+    btn.classList.remove('confirmed');
+    txt.textContent = 'Confirmar ubicación en mapa';
+  }
+}
+
+// ── POBLAR SELECT DE EMPLEADOS EN MODAL ──
+function poblarSelectEmpleados(){
+  const sel = document.getElementById('sel-empleado');
+  EMPLEADOS.filter(e=>e.estado==='activo').forEach(e=>{
+    const opt = document.createElement('option');
+    opt.value = e.id;
+    opt.textContent = `${e.nombre} — DNI ${e.dni}`;
+    sel.appendChild(opt);
+  });
+}
+
+// ── FECHA DEFAULT ──
+document.getElementById('inp-fecha-inicio').valueAsDate = new Date();
+
+// ── INIT ──
+renderEmpleados(EMPLEADOS);
+renderViajes(DIAGRAMAS);
+poblarSelectEmpleados();
+</script>
+</body>
+</html>
